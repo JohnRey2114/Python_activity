@@ -1,0 +1,26 @@
+import numpy as np
+
+# Rows = Branches (A, B, C)
+# Columns = Days (Day 1, Day 2, Day 3)
+data = np.array([
+    [100, 200, 300],  # Branch A
+    [80, 120, 200],   # Branch B
+    [50, 100, 150]    # Branch C
+])
+
+branches = ["A", "B", "C"]
+days = ["Day 1", "Day 2", "Day 3"]
+
+# Sum across columns (axis=1) to get each branch's total across all three days
+branch_totals = np.sum(data, axis=1)
+
+# Sum down rows (axis=0) to get each day's total across all three branches
+day_totals = np.sum(data, axis=0)
+
+print("Total sales for each branch across all three days:")
+for branch, total in zip(branches, branch_totals):
+    print(f"Branch {branch} earned a total of {total} across all recorded days.")
+
+print("\nTotal sales for each day across all branches:")
+for day, total in zip(days, day_totals):
+    print(f"On {day}, all branches combined recorded a total of {total}.")
